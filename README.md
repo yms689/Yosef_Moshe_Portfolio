@@ -1,43 +1,48 @@
-# Enterprise Hybrid Home Lab & Autonomous AI SOC Platform
+# Yosef Moshe — Systems, Network & Security Engineering Portfolio
 
-An end-to-end detection engineering, enterprise virtualization, and automated incident triage lab simulating modern adversary tactics, telemetry collection, and LLM-assisted SOC workflows.
-
----
-
-## ⚡ Overview & Key Capabilities
-
-- **Enterprise Infrastructure Simulation:** Virtualized AD domain environment (KVM/libvirt) with segmented VLANs, DNS, Kerberos, and Linux/Windows endpoints[cite: 1.2].
-- **Comprehensive Telemetry Pipeline:** Full Sysmon, Auditd, and Windows Event Log ingestion forwarded to Wazuh SIEM[cite: 1.2].
-- **Adversary Emulation:** Repeatable threat scenarios mapped to the MITRE ATT&CK framework using Atomic Red Team and Metasploit[cite: 1.2].
-- **Autonomous AI Incident Responder:** Python-powered orchestration layer that consumes high-severity SIEM alerts, enriches entity data, and generates structured triage summaries with actionable remediation steps[cite: 1.2].
+**Live Site:** [yms689.github.io/Yosef_Moshe_Portfolio](https://yms689.github.io/Yosef_Moshe_Portfolio/)  
+**Personal Portal:** [yosefmoshe.com](https://yosefmoshe.com)
 
 ---
 
-## 🛠️ Technology Stack
+## About Me
 
-| Layer | Tools & Technologies |
-| :--- | :--- |
-| **Virtualization & Compute** | KVM, libvirt, QEMU, Samba AD DC, Ubuntu Server, Windows Server / 11 |
-| **Network & Perimeter** | pfSense / OPNsense, 802.1Q VLANs, Snort/Suricata IDS |
-| **SIEM & Observability** | Wazuh Manager, OpenSearch, Sysmon, Auditd, Winlogbeat |
-| **Offensive Simulation** | Atomic Red Team, Metasploit Framework, Kali Linux |
-| **Automation & AI Tier** | Python 3.11+, LangChain / LLM APIs, Pydantic, Jinja2 (Report Generation) |
+I am an Infrastructure, Network, and Security Engineer with 7+ years of experience supporting and securing multi-site enterprise environments. My background spans:
+
+- **IT & Systems Engineering:** Administering hybrid Windows, macOS, and Ubuntu fleets, Active Directory, Group Policy, Okta/SSO, and endpoint management across 60 to 6,000-user organizations.
+- **Enterprise Networking:** Configuring and troubleshooting FortiGate and Cisco firewalls, switches, VLAN segmentation, and site-to-site routing (**Cisco CCNA**).
+- **SOC & Detection Engineering:** Operating as a Tier 2 SOC Analyst in a 24/7 environment across 75 client organizations—investigating alerts and tuning Splunk, QRadar, CrowdStrike Falcon, and Wazuh SIEM.
+
+**Certifications:** Cisco CCNA • CompTIA Linux+ • Google Cloud Cybersecurity Professional • AWS Solutions Architect Associate (in progress)
 
 ---
 
-## 🔬 Attack Scenarios & Triage Workflow
+## Home Lab Architecture (`pitaworld.pita`)
 
-### 1. Adversary Emulation
-Using Atomic Red Team, credential dumping tactics (e.g., **T1003.001 - LSASS Memory Dumping**) and command execution (e.g., **T1059.001 - PowerShell**) are executed against domain-joined endpoints.
+To keep my engineering and detection skills sharp outside of production environments, I maintain a virtualized enterprise lab in **VirtualBox** featuring segmented subnets, identity services, vulnerable web applications, and automated SIEM response:
 
-### 2. Detection & Correlation
-- Sysmon Event ID 10 (Process Access) captures anomalous handle access to `lsass.exe`.
-- Wazuh correlates the process hierarchy, user context, and host state, triggering a Level 12 critical alert.
+| Host / Node | Role | Stack & Configuration |
+| :--- | :--- | :--- |
+| **`pitasense`** | Perimeter Firewall & Router | pfSense, segmented VLANs/DMZ, BSD `filterlog` syslog forwarding, `pfctl` dynamic block tables |
+| **`dcpita`** | Identity & Directory Services | Linux-based Samba Active Directory Domain Controller (`pitaworld.pita`), DNS, Kerberos |
+| **`dbpita`** | Application & Database Server | Domain-joined Ubuntu Server hosting a Dockerized web portal & SQL backend (`itportal-lab`) with intentional SQLi flaws |
+| **`pitawazuh`** | SIEM & Log Management | Wazuh Manager & Dashboard, custom `OS_Regex` decoders, custom XML detection rules, CDB hash lists |
+| **`pitakli`** | Adversary Simulation | Kali Linux used to validate firewall rules, brute-force detections, and SQL injection telemetry |
+| **Host Workstation** | Automation & Local Inference | Python triage daemon (`soc_ai_agent.py`), AbuseIPDB API integration, local Ollama LLM API |
 
-### 3. AI-Assisted Triage & Containment
-- The **AI SOC Engine** intercepts the alert payload via webhook.
-- The pipeline enriches the alert with active directory host metadata, MITRE sub-technique details, and historical endpoint behavior.
-- An LLM analyzes the correlation chain to generate:
-  - Incident Severity Assessment (True Positive vs. False Positive determination).
-  - Scope of compromise (affected accounts and lateral movement risks).
-  - Containment actions (e.g., host network isolation, account revocation).
+---
+
+## Featured Lab Projects
+
+### 1. Dockerized Web/SQL Server & Custom SQL Injection Detection (`dbpita`)
+- Joined an Ubuntu Docker host (`dbpita`) to the `pitaworld.pita` Active Directory domain and deployed a web application backed by a SQL database (`itportal-lab`).
+- Forwarded container/web access logs via the Wazuh Agent and wrote custom XML rules (mapped to **MITRE ATT&CK T1190**) to detect `UNION SELECT`, boolean (`OR 1=1`), and time-based (`SLEEP`) SQL injection attempts.
+- Routed triggered SQLi alerts into the automated triage script to extract the exact malicious query and source IP.
+
+### 2. pfSense Syslog Parsing & Automated AbuseIPDB Blocking
+- Engineered custom parent/child Wazuh decoders to parse pfSense BSD `filterlog` events and resolve RFC-5424 syslog header formatting issues.
+- Built stateful 60-second correlation rules and a Python script that queries the **AbuseIPDB API**, compiles confirmed malicious IPs (`>20%` confidence) into binary `.cdb` lists, and blocks repeat scanners at the perimeter.
+
+### 3. On-Premises Alert Triage & Containment Daemon
+- Built a Python daemon (`soc_ai_agent.py`) that tails high-severity Wazuh alerts (`alerts.json`) and sends them to a locally hosted **Ollama** instance so sensitive internal telemetry stays off third-party cloud APIs.
+- Enforces strict infrastructure whitelists before executing passwordless Ed25519 SSH commands to update pfSense block tables, while feeding structured incident summaries back into Wazuh under custom Rule `100600`.
