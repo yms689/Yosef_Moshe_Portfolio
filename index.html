@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yosef Moshe | Security Engineering Portfolio</title>
+  <title>Yosef Moshe | Infrastructure, Network & Security Engineering</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,11 +31,12 @@
     /* Reset & Base Variables */
     :root {
       --bg-color: #030712;
-      --card-bg: rgba(15, 23, 42, 0.4);
+      --card-bg: rgba(15, 23, 42, 0.45);
       --border-color: rgba(255, 255, 255, 0.08);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --primary: #38bdf8;
+      --accent-amber: #f59e0b;
       --ai-color: #d946ef;
       --success: #10b981;
     }
@@ -49,7 +50,7 @@
       line-height: 1.6;
       background-image:
         radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.08), transparent 30%),
-        radial-gradient(circle at 85% 60%, rgba(217, 70, 239, 0.05), transparent 30%),
+        radial-gradient(circle at 85% 60%, rgba(245, 158, 11, 0.04), transparent 30%),
         radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.05), transparent 40%);
       background-attachment: fixed;
     }
@@ -57,7 +58,7 @@
     .container { max-width: 1300px; margin: 0 auto; padding: 0 2rem; }
 
     /* Header / Hero Section */
-    header { padding: 6rem 0 4rem 0; text-align: center; border-bottom: 1px solid var(--border-color); }
+    header { padding: 5.5rem 0 4rem 0; text-align: center; border-bottom: 1px solid var(--border-color); }
 
     .status-badge {
       display: inline-flex; align-items: center; gap: 0.5rem;
@@ -68,16 +69,32 @@
     .status-dot { width: 8px; height: 8px; background-color: var(--success); border-radius: 50%; box-shadow: 0 0 8px var(--success); }
 
     h1 {
-      font-size: 4rem; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 1rem;
+      font-size: 4rem; font-weight: 800; letter-spacing: -0.05em; margin-bottom: 0.75rem;
       background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .subtitle { font-size: 1.25rem; color: var(--text-muted); max-width: 700px; margin: 0 auto 2.5rem auto; }
+    .role-headline {
+      font-size: 1.35rem; font-weight: 600; color: var(--primary); margin-bottom: 1.25rem;
+    }
+    .bio-summary {
+      font-size: 1.05rem; color: var(--text-muted); max-width: 820px; margin: 0 auto 2rem auto; line-height: 1.75;
+    }
+
+    /* Credentials Strip */
+    .creds-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .cred-pill {
+      background: rgba(56, 189, 248, 0.06); border: 1px solid rgba(56, 189, 248, 0.2);
+      color: #e2e8f0; padding: 0.35rem 0.9rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600;
+    }
 
     /* Segmented Navigation */
     .segmented-dock {
       display: inline-flex; background: rgba(255, 255, 255, 0.03); padding: 0.35rem; border-radius: 999px;
-      margin-bottom: 3rem; border: 1px solid var(--border-color); backdrop-filter: blur(10px);
+      margin-bottom: 2.5rem; border: 1px solid var(--border-color); backdrop-filter: blur(10px);
     }
     .dock-btn {
       display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.5rem; border-radius: 999px;
@@ -87,63 +104,77 @@
     .dock-btn:hover:not(.active) { color: #cbd5e1; background: rgba(255, 255, 255, 0.05); }
 
     /* Tech Stack Tags */
-    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; max-width: 900px; margin: 0 auto; }
+    .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; max-width: 960px; margin: 0 auto; }
     .tag {
-      background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.4rem 1rem;
-      border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #cbd5e1; transition: all 0.3s ease;
+      background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.1); padding: 0.4rem 0.95rem;
+      border-radius: 6px; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: #cbd5e1; transition: all 0.3s ease;
     }
     .tag:hover { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 15px rgba(56, 189, 248, 0.15); transform: translateY(-2px); }
 
     /* Projects Grid Layout */
-    .projects-section { padding: 5rem 0; display: flex; flex-direction: column; gap: 5rem; }
+    .projects-section { padding: 5rem 0; display: flex; flex-direction: column; gap: 4.5rem; }
     .project-card {
       background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 24px;
       overflow: hidden; backdrop-filter: blur(12px); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
     }
     .project-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; }
-    .project-content { padding: 4rem; display: flex; flex-direction: column; justify-content: center; }
+    .project-content { padding: 3.5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
     .project-visual {
-      background: rgba(0, 0, 0, 0.2); border-left: 1px solid var(--border-color);
+      background: rgba(0, 0, 0, 0.25); border-left: 1px solid var(--border-color);
       display: flex; align-items: center; justify-content: center; padding: 2rem;
     }
 
     .category-badge {
-      display: inline-block; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.8rem;
-      font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.5rem; align-self: flex-start;
+      display: inline-block; padding: 0.4rem 1rem; border-radius: 6px; font-size: 0.78rem;
+      font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 1.25rem; align-self: flex-start;
     }
     .badge-blue { background: rgba(56, 189, 248, 0.1); color: var(--primary); border: 1px solid rgba(56, 189, 248, 0.2); }
+    .badge-amber { background: rgba(245, 158, 11, 0.1); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.25); }
     .badge-purple { background: rgba(217, 70, 239, 0.1); color: var(--ai-color); border: 1px solid rgba(217, 70, 239, 0.2); }
 
-    .project-title { font-size: 2rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.2; }
-    .project-desc { color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1.05rem; }
+    .project-title { font-size: 1.9rem; font-weight: 700; margin-bottom: 1.25rem; line-height: 1.25; }
+    .project-desc { color: var(--text-muted); margin-bottom: 2rem; font-size: 1.02rem; }
 
     /* Achievements List */
-    .achievements { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+    .achievements { list-style: none; display: flex; flex-direction: column; gap: 1.35rem; }
     .achievements li { display: flex; align-items: flex-start; gap: 1rem; }
-    .achievements li svg { flex-shrink: 0; width: 24px; height: 24px; color: var(--success); }
-    .achievements strong { color: #f1f5f9; display: block; font-size: 1rem; margin-bottom: 0.25rem; }
-    .achievements span { color: var(--text-muted); font-size: 0.95rem; line-height: 1.5; display: block; }
+    .achievements li svg { flex-shrink: 0; width: 22px; height: 22px; color: var(--success); margin-top: 2px; }
+    .achievements strong { color: #f1f5f9; display: block; font-size: 0.98rem; margin-bottom: 0.2rem; }
+    .achievements span { color: var(--text-muted); font-size: 0.93rem; line-height: 1.5; display: block; }
 
-    /* Project 3 Specific Styling */
-    .section-icon { width: 28px; height: 28px; flex-shrink: 0; }
-    .project-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; }
-    .title-with-icon { display: flex; align-items: center; gap: 0.75rem; }
-    .badge { padding: 0.35rem 0.85rem; border-radius: 6px; font-size: 0.8rem; font-weight: 600; border: 1px solid; }
-    .feature-bullets { display: flex; flex-direction: column; gap: 1.25rem; margin-top: 2rem; }
-    .feature-item { display: flex; align-items: flex-start; gap: 1rem; }
-    .feature-marker { width: 8px; height: 8px; border-radius: 50%; margin-top: 0.5rem; flex-shrink: 0; }
+    /* Code Block inside Card */
+    .code-snippet {
+      margin-top: 2rem;
+      background: #020617;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+      line-height: 1.5;
+    }
+    .code-header {
+      font-size: 0.75rem;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
 
     /* Mermaid Wrapper */
     .mermaid { width: 100%; display: flex; justify-content: center; }
 
     /* Proof Gallery Section */
     .proof-section {
-      padding: 3rem 4rem;
+      padding: 2.75rem 4rem;
       border-top: 1px solid var(--border-color);
       background: rgba(0, 0, 0, 0.15);
     }
     .proof-section h3 {
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       color: #f1f5f9;
       margin-bottom: 1.5rem;
       display: flex;
@@ -189,15 +220,15 @@
 
     /* Footer */
     footer { border-top: 1px solid var(--border-color); padding: 3rem 0; text-align: center; color: var(--text-muted); font-size: 0.9rem; }
-    .footer-links { margin-top: 1rem; }
-    .footer-links a { color: var(--primary); text-decoration: none; margin: 0 0.5rem; transition: color 0.2s; }
+    .footer-links { margin-top: 0.75rem; }
+    .footer-links a { color: var(--primary); text-decoration: none; margin: 0 0.6rem; transition: color 0.2s; }
     .footer-links a:hover { color: #7dd3fc; }
 
     /* Responsive */
     @media (max-width: 1024px) {
       .project-grid { grid-template-columns: 1fr; }
-      .project-visual { border-left: none; border-top: 1px solid var(--border-color); padding: 4rem 2rem; }
-      .project-content { padding: 3rem; }
+      .project-visual { border-left: none; border-top: 1px solid var(--border-color); padding: 3rem 1.5rem; }
+      .project-content { padding: 2.5rem; }
       .proof-section { padding: 2rem; }
       h1 { font-size: 3rem; }
     }
@@ -205,76 +236,163 @@
 </head>
 <body>
 
-  <!-- Unified Header -->
   <header class="container">
     <div class="status-badge">
-      <span class="status-dot"></span> Active Defense, Threat Telemetry &amp; AI SOC
+      <span class="status-dot"></span> Systems, Network &amp; Security Engineering Lab (pitaworld.pita)
     </div>
     
     <h1>Yosef Moshe</h1>
-    <p class="subtitle">Security Engineering Portfolio: Firewalls, Identity, SIEM &amp; Autonomous AI Triage</p>
+    <p class="role-headline">Systems Administrator, Network Engineer &amp; Detection Engineering Specialist</p>
+    <p class="bio-summary">
+      Infrastructure and security engineer with 7+ years of hands-on experience managing multi-site Windows/Linux environments, 
+      Active Directory, firewalls, and Tier 2 SOC alert triage across enterprise organizations. This portfolio documents 
+      my self-built hybrid lab—where I design segmented networks, write custom SIEM decoders and detection rules, test application-layer 
+      vulnerabilities, and automate Tier 1/2 alert enrichment.
+    </p>
+
+    <div class="creds-bar">
+      <span class="cred-pill">Cisco CCNA</span>
+      <span class="cred-pill">CompTIA Linux+</span>
+      <span class="cred-pill">Google Cloud Cybersecurity</span>
+      <span class="cred-pill">AWS SAA-C03 (In Progress)</span>
+    </div>
     
     <nav class="segmented-dock" aria-label="Portfolio Switcher">
       <a href="index.html" class="dock-btn active">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        SOC &amp; Security Engineering
+        Detection &amp; SOC Lab
       </a>
       <a href="it-networking.html" class="dock-btn">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        Cloud, AI &amp; Infrastructure
+        Infrastructure, Cloud &amp; Networking
       </a>
     </nav>
+
     <div class="tags">
       <span class="tag">pfSense</span>
       <span class="tag">Wazuh SIEM</span>
-      <span class="tag">Suricata</span>
-      <span class="tag">Local LLM (Ollama)</span>
+      <span class="tag">Samba Active Directory</span>
+      <span class="tag">Docker &amp; SQL</span>
+      <span class="tag">Custom XML Rules</span>
       <span class="tag">AbuseIPDB API</span>
-      <span class="tag">Samba AD-DC</span>
-      <span class="tag">CDB Hash Tables</span>
-      <span class="tag">Active Response</span>
+      <span class="tag">Python Automation</span>
+      <span class="tag">Ollama Local LLM</span>
       <span class="tag">MITRE ATT&amp;CK</span>
-      <span class="tag">Python</span>
     </div>
   </header>
 
   <main class="container projects-section">
 
-    <!-- Project 1 -->
+    <!-- Project 1: Containerized Web/SQL App & SQL Injection Detection -->
     <article class="project-card">
       <div class="project-grid">
         <div class="project-content">
-          <div class="category-badge badge-blue">Perimeter &amp; Detection Engineering</div>
-          <h2 class="project-title">Stateful Telemetry &amp; Threat Intelligence Loop</h2>
-          <p class="project-desc">A segmented enterprise lab combining pfSense stateful firewall inspection, Samba Active Directory identity telemetry, and an automated threat intelligence loop.</p>
+          <div class="category-badge badge-amber">Application Security &amp; Detection Engineering</div>
+          <h2 class="project-title">Domain-Joined Docker SQL Lab &amp; Custom SQLi Detection Rules</h2>
+          <p class="project-desc">
+            Deployed an Ubuntu server (<code>dbpita</code>) joined to my Samba Active Directory domain (<code>pitaworld.pita</code>) running a containerized web portal and SQL database (<code>itportal-lab</code>) with intentional SQL injection flaws to engineer and validate real-time blue-team telemetry.
+          </p>
           
           <ul class="achievements">
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
-                <strong>BSD filterlog Parsing (OS_Regex)</strong>
-                <span>Engineered custom parent/child decoders in Wazuh, resolving complex RFC-5424 header mismatches to cleanly extract IPs and ports across TCP/UDP/ICMP.</span>
+                <strong>Active Directory-Integrated Linux &amp; Docker Host</strong>
+                <span>Joined Ubuntu Server (<code>dbpita</code>) to the <code>pitaworld.pita</code> Samba AD domain and deployed a multi-container web/SQL stack to mirror internal enterprise application hosting.</span>
+              </div>
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div>
+                <strong>Container Log Forwarding &amp; Custom Wazuh Rules</strong>
+                <span>Configured Wazuh agent telemetry to ingest HTTP/SQL application logs and authored custom XML rules (mapped to <strong>MITRE T1190</strong>) to flag boolean, <code>UNION SELECT</code>, and time-based SQL injection payloads.</span>
+              </div>
+            </li>
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div>
+                <strong>Automated Alert Enrichment via Wazuh SOC Pipeline</strong>
+                <span>Connected high-severity SQLi rule triggers directly into my Wazuh-to-Ollama triage script, automatically extracting the injected query string, source IP, and remediation steps for the analyst dashboard.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div class="code-snippet">
+            <div class="code-header">Custom Wazuh Detection Rule — local_rules.xml</div>
+<pre>&lt;group name="web,appsec,sql_injection,"&gt;
+  &lt;rule id="100510" level="10"&gt;
+    &lt;if_sid&gt;31100&lt;/if_sid&gt;
+    &lt;regex type="pcre2"&gt;(?i)(\bunion\b.*\bselect\b|\bor\b\s+['"]?\d+['"]?\s*=\s*['"]?\d+|information_schema|sleep\(\d+\))&lt;/regex&gt;
+    &lt;description&gt;SQL Injection attempt detected against Docker web/SQL app (dbpita)&lt;/description&gt;
+    &lt;mitre&gt;&lt;id&gt;T1190&lt;/id&gt;&lt;/mitre&gt;
+  &lt;/rule&gt;
+&lt;/group&gt;</pre>
+          </div>
+        </div>
+        
+        <div class="project-visual">
+          <div class="mermaid">
+            flowchart TD
+              Attacker["<b>pitakli (Kali)</b><br/>SQLi Payloads (UNION / OR 1=1)"]
+              
+              subgraph AppHost ["dbpita.pitaworld.pita (AD-Joined)"]
+                Web["<b>Docker Web App</b><br/>itportal-lab"]
+                DB[("<b>SQL Database</b><br/>Backend Container")]
+                Agent["<b>Wazuh Agent</b><br/>Log Collector"]
+              end
+
+              subgraph SIEM ["Detection & Triage"]
+                WAZ["<b>pitawazuh</b><br/>Custom Rule 100510"]
+                Triage["<b>SOC Triage Script</b><br/>Ollama Payload Analysis"]
+              end
+
+              Attacker -->|"HTTP GET/POST SQLi"| Web
+              Web <-->|"Unsanitized Query"| DB
+              Web -->|"Access & App Logs"| Agent
+              Agent -->|"Encrypted Events"| WAZ
+              WAZ -->|"Level 10 Alert"| Triage
+
+              classDef atk fill:#0f172a,stroke:#f43f5e,stroke-width:1.5px,color:#fff;
+              classDef srv fill:#1e293b,stroke:#f59e0b,stroke-width:1.5px,color:#fff;
+              classDef sec fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#fff;
+              class Attacker atk;
+              class Web,DB,Agent srv;
+              class WAZ,Triage sec;
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Project 2: Perimeter & Threat Intel Loop -->
+    <article class="project-card">
+      <div class="project-grid">
+        <div class="project-content">
+          <div class="category-badge badge-blue">Network Perimeter &amp; SIEM Engineering</div>
+          <h2 class="project-title">pfSense Syslog Parsing &amp; Automated AbuseIPDB Blocking</h2>
+          <p class="project-desc">
+            A segmented enterprise lab combining pfSense stateful firewall inspection, Samba Active Directory identity telemetry, and an automated threat intelligence feedback loop.
+          </p>
+          
+          <ul class="achievements">
+            <li>
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+              <div>
+                <strong>Custom BSD filterlog Decoders (OS_Regex)</strong>
+                <span>Built parent/child decoders in Wazuh to resolve RFC-5424 syslog header mismatches, cleanly parsing source/destination IPs and ports across TCP, UDP, and ICMP drops.</span>
               </div>
             </li>
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
                 <strong>Stateful Timeframe Correlation</strong>
-                <span>Configured 60-second correlation windows to filter background noise, triggering threat intel API queries only on persistent adversary scans.</span>
+                <span>Configured 60-second frequency thresholds to filter internet background noise, triggering external API lookups only on persistent scanning behavior.</span>
               </div>
             </li>
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
-                <strong>Dynamic CDB Compilation</strong>
-                <span>Automated Python integration that queries AbuseIPDB, appends confirmed threats (>20% score), and instantly compiles binary .cdb lists in memory.</span>
-              </div>
-            </li>
-            <li>
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              <div>
-                <strong>Bi-Directional Feed Blocking</strong>
-                <span>Deployed Level 12 SIEM rules to instantly isolate inbound attacks from verified actors or internal endpoints attempting outbound C2 communication.</span>
+                <strong>Dynamic CDB List Compilation &amp; Firewall Sync</strong>
+                <span>Wrote a Python integration that queries AbuseIPDB, appends confirmed malicious IPs (&gt;20% confidence score), compiles binary <code>.cdb</code> lookup tables, and enforces blocks on pfSense.</span>
               </div>
             </li>
           </ul>
@@ -313,57 +431,52 @@
         </div>
       </div>
       
-      <!-- Proof Gallery for Project 1 -->
+      <!-- Proof Gallery for Project 2 -->
       <div class="proof-section">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Live Execution Telemetry</h3>
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Live Telemetry &amp; Verification</h3>
         <div class="proof-gallery">
           <figure>
             <a href="Auto_IP_scan_2.png" target="_blank"><img src="Auto_IP_scan_2.png" alt="Wazuh Document Details - Rule 100410"></a>
-            <figcaption>Wazuh SIEM correctly decoding BSD filterlog headers and extracting pfSense dropped IPs.</figcaption>
+            <figcaption>Wazuh SIEM decoding BSD filterlog headers and extracting pfSense dropped IPs.</figcaption>
           </figure>
           <figure>
             <a href="Auto_IP_scan.png" target="_blank"><img src="Auto_IP_scan.png" alt="AbuseIPDB List Output"></a>
-            <figcaption>AbuseIPDB automated integration returning a 100% confidence score for the attacking IP.</figcaption>
+            <figcaption>AbuseIPDB automated lookup returning a 100% confidence score and updating the CDB list.</figcaption>
           </figure>
         </div>
       </div>
     </article>
 
-    <!-- Project 2 -->
+    <!-- Project 3: Local LLM Triage Automation -->
     <article class="project-card">
       <div class="project-grid">
         <div class="project-content">
-          <div class="category-badge badge-purple">AI-Driven SOC &amp; SOAR</div>
-          <h2 class="project-title">Autonomous Local AI SOC Analyst</h2>
-          <p class="project-desc">A private, on-premises AI incident response pipeline utilizing a local LLM to digest live SIEM alerts, map MITRE ATT&amp;CK tactics, generate professional incident reports, and enforce zero-touch firewall isolation.</p>
+          <div class="category-badge badge-purple">SOC Workflow Automation</div>
+          <h2 class="project-title">On-Premises Alert Triage &amp; Active Response Daemon</h2>
+          <p class="project-desc">
+            A Python daemon built to eliminate Tier 1 alert fatigue by routing high-severity Wazuh alerts (including firewall scans, brute-force attempts, and SQLi triggers) to a locally hosted Ollama LLM for structured enrichment and safe pfSense containment.
+          </p>
           
           <ul class="achievements">
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
-                <strong>Private Local AI Triage</strong>
-                <span>Dispatches SIEM alerts to a local Ollama instance (Llama 3), classifying alerts without exposing sensitive telemetry to cloud APIs.</span>
+                <strong>Air-Gapped Log Analysis (Ollama API)</strong>
+                <span>Streams Severity 6+ JSON alerts from Wazuh to a local Windows-hosted Ollama instance so raw internal hostnames, IPs, and payloads never leave the lab network.</span>
               </div>
             </li>
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
-                <strong>MITRE ATT&amp;CK Mapping</strong>
-                <span>Autonomously identifies IOAs/IOCs and contextualizes adversary behavior (e.g., T1110 Brute Force, T1046 Network Service Discovery).</span>
+                <strong>Guardrailed Active Response via SSH</strong>
+                <span>Automates <code>pfctl</code> table updates on pfSense using Ed25519 keys, enforced by strict subnet/infrastructure whitelists to prevent accidental self-lockout.</span>
               </div>
             </li>
             <li>
               <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
               <div>
-                <strong>Zero-Touch Active Response &amp; Whitelisting</strong>
-                <span>Executes kernel packet filtering directly on pfSense via passwordless SSH, protected by fail-safe logic to prevent core infrastructure isolation.</span>
-              </div>
-            </li>
-            <li>
-              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              <div>
-                <strong>SIEM Loopback &amp; Reporting</strong>
-                <span>Generates Markdown incident reports locally while streaming AI verdicts back into the Wazuh Dashboard as native alerts via custom JSON ingestion.</span>
+                <strong>SIEM Dashboard Loopback &amp; Incident Notes</strong>
+                <span>Writes structured Markdown triage notes locally and injects concise summaries back into Wazuh via custom JSON rule ingestion (Rule <code>100600</code>).</span>
               </div>
             </li>
           </ul>
@@ -373,26 +486,26 @@
           <div class="mermaid">
             flowchart TD
               subgraph Input ["Alert Pipeline"]
-                Log["<b>alerts.json</b><br/>(Severity 6+)"]
+                Log["<b>alerts.json</b><br/>(Severity 6+ / SQLi)"]
               end
               
-              subgraph AI ["Local AI Orchestration"]
-                Agent["<b>soc_ai_agent.py</b><br/>(Daemon)"]
-                LLM["<b>Ollama Llama 3</b><br/>(Local Inference)"]
+              subgraph Automation ["Python Orchestration"]
+                Agent["<b>soc_ai_agent.py</b><br/>(Whitelisting & Parsing)"]
+                LLM["<b>Local Ollama API</b><br/>(On-Prem Inference)"]
               end
               
-              subgraph Output ["Enforcement & Reporting"]
-                FW["<b>pfSense</b><br/>Block Table"]
-                Rep["<b>Markdown</b><br/>Report"]
-                Dash["<b>Wazuh</b><br/>Dashboard"]
+              subgraph Output ["Containment & SIEM"]
+                FW["<b>pfSense</b><br/>pfctl Block Table"]
+                Rep["<b>Markdown</b><br/>Incident Log"]
+                Dash["<b>Wazuh</b><br/>Rule 100600 Alert"]
               end
 
               Log -->|"Tail Events"| Agent
-              Agent <-->|"JSON Schema"| LLM
+              Agent <-->|"JSON Prompt"| LLM
               
               Agent -->|"Ed25519 SSH"| FW
-              Agent -->|"Save to Disk"| Rep
-              Agent -->|"Log Loopback"| Dash
+              Agent -->|"Save Locally"| Rep
+              Agent -->|"JSON Loopback"| Dash
 
               classDef core fill:#0f172a,stroke:#38bdf8,stroke-width:1.5px,color:#fff;
               classDef ai fill:#3b0764,stroke:#d946ef,stroke-width:1.5px,color:#fff;
@@ -405,70 +518,22 @@
         </div>
       </div>
       
-      <!-- Proof Gallery for Project 2 -->
+      <!-- Proof Gallery for Project 3 -->
       <div class="proof-section">
-        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Autonomous AI Execution Proofs</h3>
+        <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Script Execution &amp; Wazuh Dashboard Output</h3>
         <div class="proof-gallery">
           <figure>
-            <a href="Wazuh_Ai_reulst_from_server.jpg" target="_blank"><img src="Wazuh_Ai_reulst_from_server.jpg" alt="Python AI Triage Engine"></a>
-            <figcaption>soc_ai_agent.py parsing attacks, assigning MITRE T1110, and dynamically protecting core IPs via whitelist.</figcaption>
+            <a href="Wazuh_Ai_reulst_from_server.jpg" target="_blank"><img src="Wazuh_Ai_reulst_from_server.jpg" alt="Python Triage Engine"></a>
+            <figcaption>soc_ai_agent.py parsing alerts, mapping MITRE IDs, and enforcing core infrastructure whitelists.</figcaption>
           </figure>
           <figure>
             <a href="SOC_Ai_report.png" target="_blank"><img src="SOC_Ai_report.png" alt="Generated Markdown Report"></a>
-            <figcaption>Llama 3 outputting fully structured professional Markdown incident reports automatically.</figcaption>
+            <figcaption>Automated Markdown incident summary generated locally for Tier 2 escalation review.</figcaption>
           </figure>
           <figure>
             <a href="Wazuh_Ai_reulst.jpg" target="_blank"><img src="Wazuh_Ai_reulst.jpg" alt="Wazuh Dashboard AI Loopback"></a>
-            <figcaption>AI incident verdicts seamlessly fed back into the Wazuh SIEM Dashboard via Rule 100600.</figcaption>
+            <figcaption>Enriched alert summaries indexed directly inside the Wazuh SIEM Dashboard via Rule 100600.</figcaption>
           </figure>
-        </div>
-      </div>
-    </article>
-
-    <!-- Project 3: Formatted to match Project 1 & 2 Card Style -->
-    <article class="project-card" style="border-left: 3px solid #a855f7;">
-      <div class="project-content" style="padding: 3rem 4rem;">
-        <div class="project-header">
-          <div class="title-with-icon">
-            <svg class="section-icon" style="color: #a855f7;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
-            </svg>
-            <h2 class="project-title" style="margin-bottom: 0;">AI-Driven SOC Telemetry &amp; Rule Synthesis</h2>
-          </div>
-          <span class="badge" style="color: #a855f7; border-color: rgba(168, 85, 247, 0.3); background: rgba(168, 85, 247, 0.1);">
-            AI &amp; SecOps
-          </span>
-        </div>
-        
-        <p class="project-desc" style="margin-bottom: 2rem;">
-          Automated SOC pipeline using LLM agents to ingest raw telemetry, isolate anomalous attack vectors, and automatically generate validated Wazuh and Suricata detection rules.
-        </p>
-
-        <div class="feature-bullets">
-          <div class="feature-item">
-            <div class="feature-marker" style="background: #a855f7; box-shadow: 0 0 6px #a855f7;"></div>
-            <div>
-              <strong>Automated Event Ingestion:</strong> Normalizes unstructured syslog-ng, firewall drops, and Wazuh alerts into LLM context windows to extract actionable indicators of compromise (IoCs).
-            </div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-marker" style="background: #38bdf8; box-shadow: 0 0 6px #38bdf8;"></div>
-            <div>
-              <strong>Dynamic Rule Synthesis:</strong> Translates verified attack chains directly into tuned XML detection rules for Wazuh agents and Suricata signatures, mitigating rule fatigue.
-            </div>
-          </div>
-          <div class="feature-item">
-            <div class="feature-marker" style="background: #10b981; box-shadow: 0 0 6px #10b981;"></div>
-            <div>
-              <strong>Incident Triage Summaries:</strong> Generates executive and Tier-2 incident briefs mapped to MITRE ATT&amp;CK tactics within seconds of alert escalation.
-            </div>
-          </div>
-        </div>
-
-        <div class="tags" style="justify-content: flex-start; margin-top: 2rem;">
-          <span class="tag">Python</span>
-          <span class="tag">Wazuh Rules XML</span>
-          <span class="tag">LLM Agent / API</span>
         </div>
       </div>
     </article>
@@ -477,10 +542,11 @@
 
   <footer class="container">
     <div class="footer-content">
-      <p>Built with modern web standards • Yosef Moshe • Security Engineering Portfolio</p>
+      <p>Yosef Moshe • Systems, Network &amp; Security Engineering Portfolio</p>
       <div class="footer-links">
+        <a href="https://yosefmoshe.com" target="_blank">yosefmoshe.com</a> •
         <a href="https://github.com/yms689/Yosef_Moshe_Portfolio" target="_blank">GitHub</a> •
-        <a href="https://www.credly.com/users/yosef-moshe" target="_blank">Credly Profile</a>
+        <a href="https://www.credly.com/users/yosef-moshe" target="_blank">Credly Credentials</a>
       </div>
     </div>
   </footer>
