@@ -1,4 +1,4 @@
-# Yosef Moshe — Systems, Network & Security Engineering Portfolio
+# Yosef Moshe — IT Infrastructure, Networking & Security Portfolio
 
 **Live Site:** [yms689.github.io/Yosef_Moshe_Portfolio](https://yms689.github.io/Yosef_Moshe_Portfolio/)  
 **Personal Portal:** [yosefmoshe.com](https://yosefmoshe.com)
@@ -7,11 +7,12 @@
 
 ## About Me
 
-I am an Infrastructure, Network, and Security Engineer with 7+ years of experience supporting and securing multi-site enterprise environments. My background spans:
+I am a **Systems & Network Administrator and IT Infrastructure & Security Specialist** with 7+ years of hands-on experience building, troubleshooting, and securing multi-site enterprise environments. My core competencies cover the full technical stack:
 
-- **IT & Systems Engineering:** Administering hybrid Windows, macOS, and Ubuntu fleets, Active Directory, Group Policy, Okta/SSO, and endpoint management across 60 to 6,000-user organizations.
-- **Enterprise Networking:** Configuring and troubleshooting FortiGate and Cisco firewalls, switches, VLAN segmentation, and site-to-site routing (**Cisco CCNA**).
-- **SOC & Detection Engineering:** Operating as a Tier 2 SOC Analyst in a 24/7 environment across 75 client organizations—investigating alerts and tuning Splunk, QRadar, CrowdStrike Falcon, and Wazuh SIEM.
+- **Hardware & Endpoint Diagnostics:** Custom desktop workstation builds, hardware sizing and procurement recommendations, laptop diagnostics/repair, Windows BSOD/minidump root-cause analysis, and data recovery from degraded storage or failed operating systems.
+- **Enterprise Networking & Optimization:** Designing and improving network topology, VLAN segmentation, switching/routing, DNS, and firewall policies across Cisco, FortiGate, and pfSense environments (**Cisco CCNA**).
+- **Systems Administration & Security Baselines:** Administering hybrid Windows, macOS, and Linux fleets, Active Directory, Group Policy, and Okta/SSO—hardening endpoints and infrastructure to **CIS Benchmarks** and **ISO 27001** standards across 60 to 6,000-user organizations.
+- **SOC Operations & Detection:** Operating as a Tier 2 SOC Analyst in a 24/7 environment across 75 client organizations—investigating incidents and authoring custom decoders and detection rules in Splunk, QRadar, CrowdStrike Falcon, and Wazuh SIEM.
 
 **Certifications:** Cisco CCNA • CompTIA Linux+ • Google Cloud Cybersecurity Professional • AWS Solutions Architect Associate (in progress)
 
@@ -19,7 +20,7 @@ I am an Infrastructure, Network, and Security Engineer with 7+ years of experien
 
 ## Home Lab Architecture (`pitaworld.pita`)
 
-To keep my engineering and detection skills sharp outside of production environments, I maintain a virtualized enterprise lab in **VirtualBox** featuring segmented subnets, identity services, vulnerable web applications, and automated SIEM response:
+To keep my systems, networking, and detection skills sharp outside of production environments, I maintain a virtualized enterprise lab in **VirtualBox** featuring segmented subnets, identity services, vulnerable web applications, and automated SIEM response:
 
 | Host / Node | Role | Stack & Configuration |
 | :--- | :--- | :--- |
@@ -40,8 +41,8 @@ To keep my engineering and detection skills sharp outside of production environm
 - Routed triggered SQLi alerts into the automated triage script to extract the exact malicious query and source IP.
 
 ### 2. pfSense Syslog Parsing & Automated AbuseIPDB Blocking
-- Engineered custom parent/child Wazuh decoders to parse pfSense BSD `filterlog` events and resolve RFC-5424 syslog header formatting issues.
-- Built stateful 60-second correlation rules and a Python script that queries the **AbuseIPDB API**, compiles confirmed malicious IPs (`>20%` confidence) into binary `.cdb` lists, and blocks repeat scanners at the perimeter.
+- Built custom parent/child Wazuh decoders to parse pfSense BSD `filterlog` events and resolve RFC-5424 syslog header formatting issues.
+- Configured stateful 60-second correlation rules and a Python script that queries the **AbuseIPDB API**, compiles confirmed malicious IPs (`>20%` confidence) into binary `.cdb` lists, and blocks repeat scanners at the perimeter.
 
 ### 3. On-Premises Alert Triage & Containment Daemon
 - Built a Python daemon (`soc_ai_agent.py`) that tails high-severity Wazuh alerts (`alerts.json`) and sends them to a locally hosted **Ollama** instance so sensitive internal telemetry stays off third-party cloud APIs.
